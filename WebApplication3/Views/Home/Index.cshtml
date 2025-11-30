@@ -1,0 +1,39 @@
+﻿@model List<Student>
+
+<h1>Students List</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Image</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.id</td>
+                <td>@student.Name</td>
+                <td>@student.Email</td>
+                <td>
+                    @if(!string.IsNullOrEmpty(student.URL))
+                    {
+                        <img src="@student.URL" width="50" height="50" class="rounded-circle"/>
+                    }
+                    @*  @if (!string.IsNullOrEmpty(student.URL))
+                    {
+                        <img src="@student.URL" width="50" height="50" class="rounded-3" />
+                    } *@
+                </td>
+                <td>
+                    <a asp-route-id="@student.id" asp-action="Delete" >Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Create" class="btn btn-primary">Add New Student</a>
